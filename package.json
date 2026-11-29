@@ -1,0 +1,21 @@
+{
+  "name": "sso-vin-monorepo",
+  "version": "1.0.0",
+  "description": "SSO-based monorepo with Admin and VIN Details applications using AWS Cognito",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:*\"",
+    "dev:admin": "cd apps/admin && npm run dev",
+    "dev:vin-details": "cd apps/vin-details && npm run dev",
+    "build": "npm --workspaces run build",
+    "test": "npm --workspaces run test",
+    "lint": "npm --workspaces run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
